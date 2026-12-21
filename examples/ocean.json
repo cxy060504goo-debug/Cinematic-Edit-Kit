@@ -1,0 +1,22 @@
+{
+  "layout": "ocean",
+  "size": [
+    960,
+    540
+  ],
+  "fps": 24,
+  "samples": 8,
+  "eyebrow": "PELAGIC   /   01",
+  "subtitle": "CYANEA   /   JELLYFISH",
+  "footer": "NOAA OCEAN EXPLORATION    /    2018",
+  "music": "ocean.wav",
+  "shots": [
+    {
+      "style": "screen",
+      "title": "Drift",
+      "file": "jelly-1280x720-1.mp4",
+      "in": 12,
+      "duration": 8
+    }
+  ]
+}

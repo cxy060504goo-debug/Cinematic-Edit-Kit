@@ -1,0 +1,24 @@
+{
+  "layout": "atlas",
+  "size": [
+    640,
+    800
+  ],
+  "fps": 24,
+  "samples": 8,
+  "eyebrow": "WEATHER ARCHIVE",
+  "subtitle": "HURRICANE    /    FLORIDA",
+  "footer": "NASA SVS     /     AQUA + TERRA",
+  "edition": "09.2004",
+  "index": "03 / 03",
+  "music": "atlas.wav",
+  "shots": [
+    {
+      "style": "screen",
+      "title": "JEANNE",
+      "file": "new.mp4",
+      "in": 1.5,
+      "duration": 8
+    }
+  ]
+}

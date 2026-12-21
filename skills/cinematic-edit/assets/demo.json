@@ -1,0 +1,30 @@
+{
+  "fps": 24,
+  "size": [
+    1280,
+    720
+  ],
+  "samples": 12,
+  "transition": 0.48,
+  "motion": 0.55,
+  "shots": [
+    {
+      "style": "kinetic",
+      "title": "ORBIT",
+      "duration": 2.5,
+      "accent": "e99454"
+    },
+    {
+      "style": "object",
+      "title": "FORM  /  01",
+      "duration": 3,
+      "accent": "4bcacf"
+    },
+    {
+      "style": "kinetic",
+      "title": "AFTERGLOW",
+      "duration": 2.5,
+      "accent": "ff694a"
+    }
+  ]
+}

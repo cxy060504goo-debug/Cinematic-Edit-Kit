@@ -1,0 +1,5 @@
+# CPython 3.11, tested on Windows x64. Also requires FFmpeg and OpenGL 3.3.
+bpy==4.5.3
+numpy==1.26.4
+moderngl==5.13.0
+pillow==13.0.0

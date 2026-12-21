@@ -1,0 +1,17 @@
+{
+  "ocean": {
+    "page": "https://oceanexplorer.noaa.gov/multimedia/video-playlist-invert-jellyfish/",
+    "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2018/07/jelly-1280x720-1.mp4",
+    "sha256": "01F9279FD5C71BF0D983E0A6E5DA0326E0FB3957F3BCB61417DCD6EEC0B8776B"
+  },
+  "solar": {
+    "page": "https://svs.gsfc.nasa.gov/3918/",
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003900/a003918/Flare_171_Jan2012-webmhd.webm",
+    "sha256": "923630D0A3E4E5B846AF1311A17DD23F9ADB3105B244FBD8F08589AC197A580A"
+  },
+  "atlas": {
+    "page": "https://svs.gsfc.nasa.gov/3021/",
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003000/a003021/new.mp4",
+    "sha256": "14B152C088FBEE92A0DAAA4DCC22182F42DFB4215E6B93F227CD133414FBCE16"
+  }
+}

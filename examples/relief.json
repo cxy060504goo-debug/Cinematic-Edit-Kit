@@ -1,0 +1,17 @@
+{
+  "layout": "relief",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 24,
+  "music": "atlas.wav",
+  "shots": [
+    {
+      "style": "screen",
+      "file": "new.mp4",
+      "in": 1.5,
+      "duration": 8
+    }
+  ]
+}

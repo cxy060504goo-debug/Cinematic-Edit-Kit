@@ -1,0 +1,22 @@
+{
+  "layout": "solar",
+  "size": [
+    720,
+    720
+  ],
+  "fps": 24,
+  "samples": 8,
+  "eyebrow": "SOLAR DYNAMICS",
+  "subtitle": "JAN 2012",
+  "footer": "NASA   /   SDO   +   SVS",
+  "music": "solar.wav",
+  "shots": [
+    {
+      "style": "screen",
+      "title": "FLARE",
+      "file": "Flare_171_Jan2012-webmhd.webm",
+      "in": 1,
+      "duration": 8
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "layout": "reactor",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 24,
+  "music": "solar.wav",
+  "shots": [
+    {
+      "style": "screen",
+      "file": "Flare_171_Jan2012-webmhd.webm",
+      "in": 1,
+      "duration": 8
+    }
+  ]
+}
