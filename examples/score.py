@@ -39,4 +39,3 @@ for i in range(24):
     news+=ping(i/3,f,.23,100)*(.25 if i%3 else .56)
     if not i%6: news+=.37*ping(i/3,f/2,1.5,12)
 save("atlas",news)
-

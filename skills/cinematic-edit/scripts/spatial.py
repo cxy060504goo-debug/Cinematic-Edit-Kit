@@ -251,5 +251,3 @@ bpy.ops.wm.save_as_mainfile(filepath=str(root/"edit.blend"),relative_remap=True)
 if mode!="build":
     backend=Path(__file__).with_name("gpu.py")
     exec(compile(backend.read_text(encoding="utf8"),str(backend),"exec"))
-
-

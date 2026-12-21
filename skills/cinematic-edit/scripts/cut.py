@@ -156,4 +156,3 @@ if __name__=="__main__":
     elif a.mode=="mux": mux(a.file)
     elif a.out: render(a.file,a.out,a.mode)
     else: p.error("Provide a new output folder")
-

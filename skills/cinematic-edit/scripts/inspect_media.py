@@ -44,4 +44,3 @@ if __name__=="__main__":
             else: seen[key]=i
     (args.out/"inventory.json").write_text(json.dumps(rows,indent=2,ensure_ascii=False),encoding="utf8")
     print(args.out/"inventory.json")
-

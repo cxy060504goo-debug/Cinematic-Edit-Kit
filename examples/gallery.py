@@ -34,6 +34,3 @@ for i in range(0,192,2):
     out.append(pic)
 out[0].save(base/"spatial.webp",save_all=True,append_images=out[1:],duration=83,loop=0,quality=73,method=3)
 sheet.save(base/"contact.jpg",quality=94)
-
-
-

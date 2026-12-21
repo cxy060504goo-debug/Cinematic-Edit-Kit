@@ -42,4 +42,3 @@ class Scenes(unittest.TestCase):
         data=self.job("medusa")
         data["shots"]*=2
         with self.assertRaises(ValueError): self.compile(data)
-

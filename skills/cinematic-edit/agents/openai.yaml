@@ -2,4 +2,3 @@ interface:
   display_name: "Cinematic Edit · 三维特效与剪辑"
   short_description: "Research, design and render cinematic 3D effects in Blender"
   default_prompt: "Use $cinematic-edit to research references and build a Blender edit from my brief."
-

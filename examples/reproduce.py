@@ -43,5 +43,3 @@ path.write_text(json.dumps(job,indent=2),encoding="utf8")
 args=[sys.executable,cut,a.mode,path]
 if a.mode!="check": args.append(folder/"render")
 subprocess.run(args,check=True)
-
-

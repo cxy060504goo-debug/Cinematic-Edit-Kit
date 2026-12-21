@@ -84,5 +84,3 @@ python -m unittest discover -s tests -v
 ## 使用许可
 
 项目代码与文档采用 [MIT](LICENSE)。第三方工具、字体、链接内容和使用者导入的素材各自遵循原许可。公开提交前检查媒体、工程外链、个人路径和密钥。示例画面分别标注来源，见 [SOURCES.md](examples/SOURCES.md)。
-
-

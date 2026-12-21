@@ -43,5 +43,3 @@ class Timeline(unittest.TestCase):
     def test_bad_size(self):
         self.data["size"]=[721,1280]
         with self.assertRaises(ValueError): self.compile()
-
-

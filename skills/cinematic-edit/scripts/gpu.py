@@ -181,4 +181,3 @@ for frame in (sorted({1,round(N*.14),round(N*.32),round(N*.54),round(N*.81),N}) 
     pic=Image.frombytes('RGB',(W,H),final.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     pic.save(root/"frames"/f"{frame:06}.png",compress_level=1)
     if frame%24==0:print("Frame",frame,flush=True)
-

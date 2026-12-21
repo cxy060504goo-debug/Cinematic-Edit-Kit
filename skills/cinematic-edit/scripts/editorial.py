@@ -165,5 +165,3 @@ if mode=="proof":
         bpy.ops.render.render(write_still=True)
 elif mode!="build":
     bpy.ops.render.render(animation=True)
-
-
