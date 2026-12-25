@@ -14,6 +14,7 @@ p.add_argument("--mode",choices=["preview","final","proof","build","check"],defa
 g=p.add_mutually_exclusive_group(required=True)
 g.add_argument("--download",action="store_true")
 g.add_argument("--source",type=Path)
+p.add_argument("--audio",type=Path,help="Optional cleared audio file")
 p.add_argument("--font",type=Path)
 p.add_argument("--label-font",type=Path)
 a=p.parse_args()
@@ -37,7 +38,10 @@ for key in ["font","label_font"]:
     if face.is_file(): job[key]=str(face.resolve())
     elif getattr(a,key): raise FileNotFoundError(face)
     else: print("Using built-in Blender font for",key)
-subprocess.run([sys.executable,here/"score.py",folder],check=True)
+if a.audio:
+    job["music"]=str(a.audio.resolve(strict=True))
+else:
+    job.pop("music",None)
 path=folder/"plan.json"
 path.write_text(json.dumps(job,indent=2),encoding="utf8")
 args=[sys.executable,cut,a.mode,path]

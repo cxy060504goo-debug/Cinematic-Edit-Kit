@@ -1,6 +1,6 @@
 ---
 name: cinematic-edit
-description: Create cinematic 3D VFX, procedural animation, product CGI and camera fly-throughs in Blender. Research visual references online and edit to music with FFmpeg. Use for cinematic editing, title sequences, product reveals, archival montage, motion graphics, transitions, camera direction or iterative video revisions in automatic or guided mode. 适合电影级三维特效、炫酷空间运镜、剪辑、片头、特效、动态排版、卡点和运镜。不用于单纯转码或抽音频。
+description: Integrate live footage with Blender titles and transitions. Create cinematic 3D VFX, procedural animation, product CGI and camera fly-throughs in Blender. Research visual references online and edit to music with FFmpeg. Use for cinematic editing, title sequences, product reveals, archival montage, motion graphics, transitions, camera direction or iterative video revisions in automatic or guided mode. 适合实拍与特效合成、电影级三维特效、炫酷空间运镜、剪辑、片头、特效、动态排版、卡点和运镜。不用于单纯转码或抽音频。
 ---
 
 # Cinematic Edit
@@ -21,6 +21,10 @@ Start with [references/research.md](references/research.md). Derive fresh web qu
 ## Design for depth
 
 Default to a spatial concept for cinematic effects unless the brief calls for restraint or flat graphics. Read [references/spatial.md](references/spatial.md) before the first 3D test. Pick a real geometric event, camera path, changing surface response and musical cue. Show depth through occlusion and parallax. Verify the closest approach and silhouette at the peak. Rebuild the hero effect for the subject. When a native Blender-only deliverable is requested, keep shading and animation inside Blender.
+
+## Cut into live action
+
+For edited openings, read [references/openings.md](references/openings.md). Find the real shot first. Plan the title, 3D action and the handoff around its subject, motion and available handle. Keep an effect alive over moving footage, let the composition settle and review the first clean shot. For a teaser, stop once the action reads. Use the standalone CGI path when that is what the brief asks for.
 
 ## Direct and execute
 

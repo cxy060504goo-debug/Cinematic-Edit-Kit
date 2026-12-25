@@ -1,12 +1,46 @@
 # Cinematic Edit Kit
 
-**从参考研究到可编辑的 Blender 三维动效。** 这个 Skill 面向电影片头、机械装置、产品广告、生成艺术和音乐剪辑。智能体先研究同题材作品，再把镜头设计转成几何、材质、形变和相机动画。支持全自动制作和逐轮共创。
+**用 Blender 做片头，把镜头带进真实视频。** 从正文第一镜出发，研究同题材作品，按音乐安排片名、三维特效和实拍的交接。支持全自动剪辑和逐轮共创。
 
-![三维样片同步预览，依次为机械日核、发光水母与飓风沙盘](examples/spatial.webp)
+## 01　[致敬经典 · 观看有声片头](examples/tribute.mp4)
 
-## 主展示 · 3D Motion Studies
+[![致敬经典。镜头穿过老照片，金色书法展开，胶卷中出现演练实拍](examples/tribute.webp)](examples/tribute.mp4)
 
-点击片名查看带声音的 MP4。三支均为 1280 × 720、24 fps、8 秒。上方动图是缩小的无声预览。完整镜头见表格。
+老照片从镜头前掠过，金色书法在光束中展开。镜头沿着胶卷转正，停在演练开始后的第一个动作。1080p · 25 fps · 13.36 秒。
+
+## 自然系列 · 从片名到观测现场
+
+![恒星之火、深海浮生、风暴之眼三支片头的同步动态预览](examples/field.webp)
+
+| 有声成片 | 从特效进入真实画面 |
+|---|---|
+| **02　[恒星之火](examples/helios.mp4)** | 刻度环转过铜制镜筒，镜头穿过内壁，NASA 记录的日珥在画面中央升起。 |
+| **03　[深海浮生](examples/abyss.mp4)** | 逆光纤丝从水母身边掠过，焦点落到 NOAA 在 3,591 米深处拍摄的触须。 |
+| **04　[风暴之眼](examples/cyclone.mp4)** | 相机掠过卫星图生成的立体云墙，沿风眼过渡到国际空间站拍摄的飓风多里安。 |
+
+每支 8 秒 · 1080p · 24 fps。点击片名查看 MP4。动图为缩小的无声预览。
+
+[四支片头分镜对照](examples/openings.jpg) · [素材署名与制作记录](examples/OPENINGS.md) · [实拍衔接手册](skills/cinematic-edit/references/openings.md) · [Skill 入口](skills/cinematic-edit/SKILL.md)
+
+### 重建自然系列
+
+Blender Cycles 负责三维主体、布光、材质和立体文字，ModernGL 负责运动、景深和视频合成。下载前请阅读[来源与重建说明](examples/OPENINGS.md)。在仓库根目录用 Python 3.11 运行以下命令，默认先出 12 张检查帧。
+
+```sh
+python -m pip install -r requirements-spatial.txt
+python skills/cinematic-edit/scripts/openings/rebuild.py helios jobs/sun-test --download --mode proof
+```
+
+将片名换为 `abyss` 或 `cyclone` 即可测试另两个主题。使用新目录并改成 `--mode final` 可输出视频。重建时可用 `--audio` 指定有权使用的配乐。《致敬经典》只提供演示节选。
+
+<details>
+<summary>查看早期三维实验、平面样片与重建命令</summary>
+
+### 三维实验
+
+![早期的机械日核、发光水母和飓风沙盘](examples/spatial.webp)
+
+以下版本保留作技术对照。每支 1280 × 720、24 fps、8 秒。
 
 | 成片 | 三维机制 | 试片发现与修改 | 配置 |
 |---|---|---|---|
@@ -25,9 +59,9 @@
 - [Jeanne · 气象专题](examples/atlas.mp4) · 4:5。验证竖版中保留完整地图和进度标记。
 - [Orbit · 几何与标题](examples/orbit.mp4) · 原生 Cycles 无声测试。验证文字转场、材质和相机朝向。
 
-## 重建样片
+### 重建早期实验
 
-主展示由 Blender 建模、生成形态键和动画，再用 ModernGL 读取 Blender 几何与相机矩阵，计算最终高光、辉光和后期。原生 .blend 可以编辑几何和动画。直接按 F12 的材质和部分触须摆动与发布版有差异。原生渲染需求可沿用 studio 路线，将着色效果改写为 Blender 节点。
+早期实验由 Blender 建模、生成形态键和动画，再用 ModernGL 读取 Blender 几何与相机矩阵，计算最终高光、辉光和后期。原生 .blend 可以编辑几何和动画。直接按 F12 的材质和部分触须摆动与发布版有差异。原生渲染需求可沿用 studio 路线，将着色效果改写为 Blender 节点。
 
 推荐使用 Python 3.11 的独立虚拟环境，FFmpeg 需支持 H.264、PNG 和 AAC。以下命令在仓库根目录运行，使用 PowerShell。先看 [原始素材及署名](examples/SOURCES.md)。--download 只获取所选项目的公开源视频并校验 SHA-256，也可用 --source 加本地文件代替。每次使用新的输出目录。
 
@@ -39,8 +73,10 @@ python examples/reproduce.py medusa jobs/medusa-v1 --download --mode final
 python examples/reproduce.py relief jobs/relief-v1 --download --mode final
 ```
 
-macOS / Linux 使用 `export BPY_PYTHON="$(command -v python)"`。需可用的 OpenGL 3.3 上下文。脚本输出 render/edit.blend、timeline.json、帧序列和成片。proof 只渲染检查帧。三维样片可用同样方式替换为 ocean、solar、atlas 复现平面版本。声音由 [score.py](examples/score.py) 程序合成。要重新生成 README 动图和接触表，运行 `python examples/gallery.py`。
+macOS / Linux 使用 `export BPY_PYTHON="$(command -v python)"`。需可用的 OpenGL 3.3 上下文。脚本输出 render/edit.blend、timeline.json、帧序列和成片。proof 只渲染检查帧。三维样片可用同样方式替换为 ocean、solar、atlas 复现平面版本。默认重建静音，可用 --audio 提供已有授权音轨。要重新生成 README 动图和接触表，运行 `python examples/gallery.py`。
 
+
+</details>
 
 ## 两种使用方式
 
@@ -56,7 +92,7 @@ macOS / Linux 使用 `export BPY_PYTHON="$(command -v python)"`。需可用的 O
 
 > $cinematic-edit 沿用上版。首镜缩小一点，中间镜头增加侧绕。切换速度、音乐和动作入点都锁住，导出同帧对比和新版。
 
-联网检索、素材判断、连续对话和定制代码由支持这些功能的宿主智能体执行。单独运行 Python 只会按 JSON 构建和渲染场景。样片只使用公开机构影像与原创几何，没有捆绑用户私有素材、字体、Blender 或 FFmpeg。
+联网检索、素材判断、连续对话和定制代码由支持这些功能的宿主智能体执行。单独运行脚本会重建指定案例。项目不分发原始私人素材、字体、Blender 或 FFmpeg。
 
 ## 安装
 
@@ -83,4 +119,4 @@ python -m unittest discover -s tests -v
 
 ## 使用许可
 
-项目代码与文档采用 [MIT](LICENSE)。第三方工具、字体、链接内容和使用者导入的素材各自遵循原许可。公开提交前检查媒体、工程外链、个人路径和密钥。示例画面分别标注来源，见 [SOURCES.md](examples/SOURCES.md)。
+项目代码与文档采用 [MIT](LICENSE)。第三方工具、字体、链接内容和使用者导入的素材各自遵循原许可。公开提交前检查媒体、工程外链、个人路径和密钥。媒体权利与署名见[片头制作记录](examples/OPENINGS.md)和[早期样片来源](examples/SOURCES.md)。

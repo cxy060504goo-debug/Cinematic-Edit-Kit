@@ -1,0 +1,22 @@
+{
+  "solar.mp4": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014100/a014126/4038_Solar_Ballet_CU_mk_II.mp4",
+    "sha256": "94AC8C80A495828956BE32432E1C1D75C3CE2965EF7AFB6D773561C2AA30E399",
+    "bytes": 48689218
+  },
+  "sea.mp4": {
+    "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2023/04/ex2301-dive03-jelly-1280x720-1.mp4",
+    "sha256": "91BA0B9AA08BF58AE6F9AA0828E997FF1BA41AC268F7896B114FA757E8CE906A",
+    "bytes": 23020937
+  },
+  "iss.mp4": {
+    "url": "https://images-assets.nasa.gov/video/jsc2019m000805_Hurricane_Dorian_190901/jsc2019m000805_Hurricane_Dorian_190901~large.mp4",
+    "sha256": "B54C4689AE950C3A138983B689463B5A402D41008864E5458476045B23FFCBC3",
+    "bytes": 174359613
+  },
+  "dorian.jpg": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/145000/145555/dorian_amo_2019244_lrg.jpg",
+    "sha256": "7366A34284ED468B12003D89CC1F2C7F26EBF99DDDB86BD3E7F926B814D24A84",
+    "bytes": 4555791
+  }
+}
