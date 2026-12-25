@@ -1,0 +1,32 @@
+{
+  "jump.mp4": {
+    "url": "https://d34w7g4gy10iej.cloudfront.net/video/2610/DOD_112098705/DOD_112098705.mp4",
+    "bytes": 83238694,
+    "sha256": "9EA560F864098AD8353C2647E6EC3A46F473416596E58F9AE5037D7B72BCF6B8"
+  },
+  "disk.webm": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003900/a003918/Flare_171_Jan2012-webmhd.webm",
+    "bytes": 4985577,
+    "sha256": "923630D0A3E4E5B846AF1311A17DD23F9ADB3105B244FBD8F08589AC197A580A"
+  },
+  "octopus.mp4": {
+    "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2023/04/ex2301-dive04-octopus-2-1280x720-1.mp4",
+    "bytes": 27703454,
+    "sha256": "438624D3D5D0FB813B22E8173A50A67E4CD90730BD8792BDC5CBE0E9A8AA7C5B"
+  },
+  "nasa.m4v": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a012100/a012104/12104_appletv.m4v",
+    "bytes": 66616321,
+    "sha256": "E659DB10C7B84B49629F1DEBEBD70D65A98A87066DF744814AC68188DE223D72"
+  },
+  "expedition.mp4": {
+    "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2023/03/EX2301_VID_20230508_CRUISE_SUMMARY_THE_CASCADIA_MARGIN_1280x720-1.mp4",
+    "bytes": 159644982,
+    "sha256": "134593016393198BE6D6EF45C63B65901FEBA2F82FE474A4D56E762616600C30"
+  },
+  "sea.mp4": {
+    "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2023/04/ex2301-dive03-jelly-1280x720-1.mp4",
+    "bytes": 23020937,
+    "sha256": "91BA0B9AA08BF58AE6F9AA0828E997FF1BA41AC268F7896B114FA757E8CE906A"
+  }
+}

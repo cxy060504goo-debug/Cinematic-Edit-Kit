@@ -15,6 +15,12 @@ Work backwards from the first action the audience should see. Use these steps fo
 - **Land.** Ease the camera. Carry an optical flare, drifting particles or highlight into the real shot and let it decay. Keep the source movement visible. A teaser can end once the first action reads. In longer edits maintain consistent subject scale with gentle parallax in quiet sections, reserving faster motion for cuts.
 - **Sound.** Preserve locked timing and audio in private edits. For public examples verify separate audio rights. Use a cleared recording or an authorized new soundtrack. Keep a silent version when unavailable. Do not assume embedded audio is cleared.
 
+## Prove the programme works
+
+Choose a passage whose original context supports the edit. A source clip alone is insufficient if the viewer cannot tell what is happening. Document the observation, source time, intended edit and the first meaningful payoff. If deleting the opener removes the entire idea, revise the body first. For explanatory material distinguish recorded observations from models. For documentary footage keep the dates, dives or locations honest. For sports use the real order and show the decisive action. For tribute pieces protect the subject’s original motion.
+
+See [editable shot lists](../scripts/openings/story.json), [episode runner](../scripts/openings/episode.py) and [revision checks](revisions.md). After every feedback turn update the job record. When a brief asks to refine an older design, recover that geometry and motion before changing look development.
+
 ## Build and inspect
 
 The [reference implementation](../scripts/openings/rebuild.py) contains three specific shot studies. The source manifest verifies those exact files. Copy scripts to the job and refit source time, orientation, tracking, fonts and lighting when changing subjects. For a fully native Blender deliverable put footage, camera motion and masks into the scene and compositor. These examples use Cycles for models and type and an external animated compositor.

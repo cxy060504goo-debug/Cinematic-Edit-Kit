@@ -76,11 +76,23 @@ vec3 solar(){
 }
 vec3 abyss(){
     float open=S(-.34,2.20,t), turn=S(2.72,5.64,t), release=S(3.61,5.93,t);
+#ifdef PELAGIC
+    vec2 center=mix(vec2(.699-.021*open,.411+.028*open),vec2(.48,.52),turn);
+#else
     vec2 center=mix(vec2(.722-.05*open,.438+.021*open),vec2(.48,.52),turn);
+#endif
     vec2 p=(uv-center)*ar;
     vec2 k=mix(vec2(.433,.564),center,turn);
+#ifdef PELAGIC
+    vec2 co=(uv-center)/mix(1.246+.072*open,1.,turn)+k;
+#else
     vec2 co=(uv-center)/mix(1.349+.052*open,1.,turn)+k;
+#endif
+#ifdef PELAGIC
+    vec3 feed=pow(texture(live,co).rgb,vec3(.94,1.049,1.145))*vec3(1.06,1.21,1.12);
+#else
     vec3 feed=pow(texture(live,co).rgb,vec3(.91,1.045,1.1))*vec3(1.06,1.21,1.12);
+#endif
     feed+=max(vec3(0.),texture(live,co).rgb-texture(live,co,1.7).rgb)*.55;
     float vign=gauss(length(p)*2.23);
     vec3 teal=vec3(.009,.048,.079)+vec3(.013,.131,.186)*gauss(length(p+vec2(.24,.54))*1.31);
@@ -98,9 +110,17 @@ vec3 abyss(){
     float edge=1.-S(.43,.5,max(abs(h.x-.5),abs(h.y-.5)));
     lace.a*=edge;
     soft.a*=edge;
+#ifdef PELAGIC
+    float rim=.44+.67*gauss((a.y+.23-.09*t)*5.); rim+=.32*gauss((a.y+.32-.147*t+a.x*.52)*25.);
+#else
     float rim=.46+.58*gauss((a.y+.23-.09*t)*5.);
+#endif
     c=mix(c,lace.rgb*rim*vec3(.87,.99,1.07),lace.a*(1.-release));
+#ifdef PELAGIC
+    c+=soft.rgb*soft.a*.44*(1.-release); c+=vec3(.062,.19,.245)*gauss((length(a)-.335)*17.)*(1.-release)*(.38+.52*soft.a);
+#else
     c+=soft.rgb*soft.a*.35*(1.-release);
+#endif
     vec2 near=project(p+vec2(.23,-.18),.73,.14,-2.46-.182*t,2.18+2.55*turn);
     vec4 silk=layer(hero,.5+near,2.65+1.45*turn);
     silk.a*=1.-S(.33,.49,max(abs(near.x),abs(near.y)));

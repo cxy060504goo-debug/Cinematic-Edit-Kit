@@ -21,9 +21,18 @@ parser.add_argument("index", type=int, choices=range(3))
 parser.add_argument("--proof", action="store_true")
 parser.add_argument("--audio", type=Path)
 parser.add_argument("--force", action="store_true")
+parser.add_argument(
+    "--pelagic",
+    action="store_true",
+    help="Use revised deep-sea camera and illumination",
+)
 args = parser.parse_args()
 idx = args.index
 name, src, start, rate, key, line = chapters[idx]
+if args.pelagic:
+    if idx != 1:
+        parser.error("--pelagic requires index 1")
+    name = "pelagic"
 size = (800, 450) if args.proof else (1920, 1080)
 rawsize = (1920, 1080) if idx == 0 else (1280, 720)
 ctx = gl.create_standalone_context(require=330)
@@ -74,6 +83,9 @@ live = mip(ctx.texture(rawsize, 3))
 plate = rgba(Image.open(key + ".png"))
 art = heading()
 sub = label()
+shader = (here / "grade.frag").read_text(encoding="utf-8-sig")
+if args.pelagic:
+    shader = shader.replace("#version 330", "#version 330\n#define PELAGIC")
 grade = ctx.program(
     vertex_shader="""#version 330
 out vec2 uv;
@@ -81,7 +93,7 @@ void main(){
     uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
     gl_Position=vec4(uv*2.-1.,0.,1.);
 }""",
-    fragment_shader=(here / "grade.frag").read_text(encoding="utf-8-sig"),
+    fragment_shader=shader,
 )
 grade["chapter"].value = idx
 quad = ctx.vertex_array(grade, [])

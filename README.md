@@ -1,6 +1,6 @@
 # Cinematic Edit Kit
 
-**用 Blender 做片头，把镜头带进真实视频。** 从正文第一镜出发，研究同题材作品，按音乐安排片名、三维特效和实拍的交接。支持全自动剪辑和逐轮共创。
+**给正片做三维片头。** 先确定观众要看到的动作或听懂的问题，再研究同类作品，用 Blender 制作特效，按音乐剪入正文。支持全自动剪辑和逐轮共创。
 
 ## 01　[致敬经典 · 观看有声片头](examples/tribute.mp4)
 
@@ -8,33 +8,51 @@
 
 老照片从镜头前掠过，金色书法在光束中展开。镜头沿着胶卷转正，停在演练开始后的第一个动作。1080p · 25 fps · 13.36 秒。
 
-## 自然系列 · 从片名到观测现场
+## 02　[太阳磁场 · 科普短片](examples/magnetism.mp4)　18 秒
 
-![恒星之火、深海浮生、风暴之眼三支片头的同步动态预览](examples/field.webp)
+[![穿过六层机械环进入太阳观测，解读 NASA 磁场模型](examples/magnetism.webp)](examples/magnetism.mp4)
 
-| 有声成片 | 从特效进入真实画面 |
-|---|---|
-| **02　[恒星之火](examples/helios.mp4)** | 刻度环转过铜制镜筒，镜头穿过内壁，NASA 记录的日珥在画面中央升起。 |
-| **03　[深海浮生](examples/abyss.mp4)** | 逆光纤丝从水母身边掠过，焦点落到 NOAA 在 3,591 米深处拍摄的触须。 |
-| **04　[风暴之眼](examples/cyclone.mp4)** | 相机掠过卫星图生成的立体云墙，沿风眼过渡到国际空间站拍摄的飓风多里安。 |
+**看不见的太阳磁场，怎样才能画出来？** 相机穿过六层多轴机械环，从太阳极紫外影像切入 NASA 的科普短片。跟着白色弧线和向外伸展的彩线，读懂观测和模型的区别。
 
-每支 8 秒 · 1080p · 24 fps。点击片名查看 MP4。动图为缩小的无声预览。
+## 03　[深海浮生 · 自然纪录片](examples/passage.mp4)　21 秒
 
-[四支片头分镜对照](examples/openings.jpg) · [素材署名与制作记录](examples/OPENINGS.md) · [实拍衔接手册](skills/cinematic-edit/references/openings.md) · [Skill 入口](skills/cinematic-edit/SKILL.md)
+[![沿 NOAA 潜次观察水母、章鱼、红虾和岩壁群落](examples/passage.webp)](examples/passage.mp4)
 
-### 重建自然系列
+从北美西海岸的海底上方一路看到岩壁。发光纤丝先让出水母的触须，下一潜次切到章鱼眼睛的特写。镜头跟着它游离海床，再转向红虾、海星和海葵。
 
-Blender Cycles 负责三维主体、布光、材质和立体文字，ModernGL 负责运动、景深和视频合成。下载前请阅读[来源与重建说明](examples/OPENINGS.md)。在仓库根目录用 Python 3.11 运行以下命令，默认先出 12 张检查帧。
+## 04　[凌空成阵 · 体育集锦](examples/freefall.mp4)　20 秒
+
+[![三维地表展开为真实舱门视角，跳伞队从离机到混合编队](examples/freefall.webp)](examples/freefall.mp4)
+
+9,216 根立柱逐渐排平，显出飞机舱门下方的埃尔帕索。保留现场风声，从队员离机剪到空中会合，再看整支队伍完成混合编队。取自阿米戈航展表演。
+
+The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.
+
+点击图或片名查看带声音的 1080p 成片。后三支均为 24 fps，首页动图为缩小的无声预览。
+
+[四支案例分镜](examples/programmes.jpg) · [实拍出处与制作记录](examples/PROGRAMMES.md) · [修改经验](skills/cinematic-edit/references/revisions.md) · [Skill 入口](skills/cinematic-edit/SKILL.md)
+
+### 重建片头与正片
+
+在仓库根目录用 Python 3.11 运行。请先查看[来源、字体和渲染环境](examples/PROGRAMMES.md)。默认输出三维片头检查帧，final 会按[剪辑表](skills/cinematic-edit/scripts/openings/story.json)组接正文并添加字幕。
 
 ```sh
 python -m pip install -r requirements-spatial.txt
-python skills/cinematic-edit/scripts/openings/rebuild.py helios jobs/sun-test --download --mode proof
+python skills/cinematic-edit/scripts/openings/episode.py magnetism jobs/sun-check --download --mode proof
+python skills/cinematic-edit/scripts/openings/episode.py passage jobs/ocean --download --mode final
+python skills/cinematic-edit/scripts/openings/episode.py freefall jobs/sport --download --mode final
 ```
 
-将片名换为 `abyss` 或 `cyclone` 即可测试另两个主题。使用新目录并改成 `--mode final` 可输出视频。重建时可用 `--audio` 指定有权使用的配乐。《致敬经典》只提供演示节选。
+重建默认静音。用 `--audio` 指定有权使用、覆盖完整时长的音轨。自备原片可以用 `--source-dir` 代替下载。每次使用新的输出目录。纪念片只公开节选。
 
 <details>
-<summary>查看早期三维实验、平面样片与重建命令</summary>
+<summary>查看往期片头、三维实验、平面样片与重建命令</summary>
+
+### 上一版自然系列
+
+[恒星之火](examples/helios.mp4) · [深海浮生初版](examples/abyss.mp4) · [风暴之眼](examples/cyclone.mp4) · [重建方法与原始署名](examples/OPENINGS.md)
+
+![三个初版片头](examples/field.webp)
 
 ### 三维实验
 
@@ -119,4 +137,4 @@ python -m unittest discover -s tests -v
 
 ## 使用许可
 
-项目代码与文档采用 [MIT](LICENSE)。第三方工具、字体、链接内容和使用者导入的素材各自遵循原许可。公开提交前检查媒体、工程外链、个人路径和密钥。媒体权利与署名见[片头制作记录](examples/OPENINGS.md)和[早期样片来源](examples/SOURCES.md)。
+项目代码与文档采用 [MIT](LICENSE)。第三方工具、字体、链接内容和使用者导入的素材各自遵循原许可。公开提交前检查媒体、工程外链、个人路径和密钥。媒体权利与署名见[四支案例](examples/PROGRAMMES.md)、[片头制作记录](examples/OPENINGS.md)和[早期样片来源](examples/SOURCES.md)。
